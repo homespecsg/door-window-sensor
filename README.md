@@ -22,13 +22,11 @@ The circuit board design (schematic and layout) is not published. Only the finis
 
 ## Printable parts (STL)
 
-| File | What it is |
-|------|------------|
-| `dws_case_base_v6.stl` | Base of the casing |
-| `dws_case_plate_v4.stl` | Mounting plate |
-| `dws_case_plate_v4_riser_2mm.stl` | 2 mm riser for the plate |
+- `hardware/stl/` : current product parts (casing base, plate and riser, lid, button cap, magnet holder and plate, magnet tower 25 mm and its cover, door stopper 33 mm).
+- `hardware/stl/variants/` : other sizes and earlier versions (riser heights, magnet towers 23, 27, 30 and 31 mm, earlier base and plate versions).
+- `hardware/stl/test-and-jig/` : test prints, magnet shims and the assembly jig. Not needed to build the sensor.
 
-Source: release 2026-12-07 (slide mount base v6, plate v4). Print settings and material are to be added once checked.
+Source: the design files of the door/window sensor project. Print settings and material are to be added once checked.
 
 ## Licences
 
