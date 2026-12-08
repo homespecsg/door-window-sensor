@@ -22,7 +22,13 @@ The circuit board design (schematic and layout) is not published. Only the finis
 
 ## Printable parts (STL)
 
-Parts are added once the release is checked. Print at 0.2 mm layer height; material and supports are in each part's notes.
+| File | What it is |
+|------|------------|
+| `dws_case_base_v6.stl` | Base of the casing |
+| `dws_case_plate_v4.stl` | Mounting plate |
+| `dws_case_plate_v4_riser_2mm.stl` | 2 mm riser for the plate |
+
+Source: release 2026-12-07 (slide mount base v6, plate v4). Print settings and material are to be added once checked.
 
 ## Licences
 
