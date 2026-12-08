@@ -1,2 +1,34 @@
-# door-window-sensor
-Open firmware for the door and window contact sensor board (basic version, GPL-3.0). Hardware STLs under CERN-OHL-S-2.0.
+# Door and window contact sensor: open firmware and printable parts
+
+Open-source basic firmware and printable casing for a battery-powered door/window contact sensor.
+The boards sold by homespec run the full firmware, which is not part of this repository.
+
+## What is here
+
+| Path | Contents | Licence |
+|------|----------|---------|
+| `firmware/` | Basic firmware: contact sensing, pairing and reporting over Matter or Zigbee (ESP-IDF) | GNU GPL v3.0 (`LICENSE`) |
+| `hardware/stl/` | Printable parts for the casing (STL) | CERN-OHL-S v2.0 (`LICENSE-HARDWARE`) |
+| `NOTICE` | Third-party components used by the firmware and their licences | as listed |
+
+The circuit board design (schematic and layout) is not published. Only the finished boards are sold.
+
+## Firmware
+
+- Target: ESP-IDF v5.3 (other versions untested).
+- Build: `cd firmware/<variant>` then `idf.py set-target esp32h2 && idf.py build` (variant names are set by the firmware project; see its README).
+- Not included in this version: radio power tuning, over-the-air update, factory and calibration tools, and the extra features on the sold boards.
+
+## Printable parts (STL)
+
+Parts are added once the release is checked. Print at 0.2 mm layer height; material and supports are in each part's notes.
+
+## Licences
+
+- Firmware: GNU General Public License v3.0 (see `LICENSE`).
+- Printable hardware files: CERN Open Hardware Licence Strongly Reciprocal v2.0 (see `LICENSE-HARDWARE`).
+- Third-party components keep their own licences, listed in `NOTICE`.
+
+## Trademarks
+
+Matter and Zigbee are trademarks of their owners. This project is not certified by the Connectivity Standards Alliance or the Zigbee Alliance.

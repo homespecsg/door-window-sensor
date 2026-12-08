@@ -1,0 +1,21 @@
+This project uses the following third-party components. Each keeps its own licence.
+
+Firmware components (ESP-IDF component manager, versions as locked in the firmware builds):
+- espressif/button (Apache-2.0)
+- espressif/cjson, cJSON (MIT)
+- espressif/cmake_utilities (Apache-2.0)
+- espressif/esp_delta_ota, including detools (Apache-2.0; detools licence to be confirmed)
+- espressif/esp_encrypted_img (Apache-2.0)
+- espressif/esp_secure_cert_mgr (Apache-2.0)
+- espressif/mdns (Apache-2.0)
+- espressif/esp-zigbee-lib (Apache-2.0)
+- joltwallet/littlefs wrapper (MIT) and littlefs (BSD-3-Clause)
+
+Framework and SDKs:
+- ESP-IDF (Apache-2.0), with the libraries it bundles (mbedTLS, FreeRTOS, lwIP, TinyUSB and others under their own licences)
+- esp-matter and the Matter stack (Apache-2.0)
+
+Tools:
+- image_builder_tool.py, Espressif Systems (CC0-1.0)
+
+The versions listed here are the ones in the current builds. They will be updated with each release.
