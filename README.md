@@ -15,8 +15,9 @@ The circuit board design (schematic and layout) is not published. Only the finis
 
 ## Firmware
 
-- Target: ESP-IDF v5.3 (other versions untested).
-- Build: `cd firmware/<variant>` then `idf.py set-target esp32h2 && idf.py build` (variant names are set by the firmware project; see its README).
+- Combined Matter and Zigbee build (`firmware/dual`): ESP-IDF v6.2 with esp-matter (main branch).
+- Matter-only build (`firmware/matter`): ESP-IDF v5.3.6.
+- Target chip: ESP32-H2 (to be confirmed per build).
 - Not included in this version: radio power tuning, over-the-air update, factory and calibration tools, and the extra features on the sold boards.
 
 ## Printable parts (STL)
