@@ -317,6 +317,32 @@ void zb_report_contact(bool closed)
     ESP_LOGI(TAG, "zone status set to 0x%04x (%s)", st, closed ? "closed" : "open");
 }
 
+// Battery report sent by the application: a ZCL Report Attributes frame to the coordinator (address 0x0000).
+// Setting the attributes alone sends nothing unless the coordinator has configured reporting, and that set-up
+// failed with Zigbee2MQTT on these boards; without this the battery values only arrive when the coordinator reads them.
+// Call with the Zigbee lock held.
+static void battery_notify(uint8_t volt, uint8_t half_pct)
+{
+    static uint8_t s_seq = 0x40;
+    uint8_t f[11] = { 0x18 /* general command, server to client, no default response */, s_seq++, 0x0a /* Report Attributes */,
+                      0x20, 0x00 /* BatteryVoltage */, 0x20 /* uint8 */, volt,
+                      0x21, 0x00 /* BatteryPercentageRemaining */, 0x20 /* uint8 */, half_pct };
+    ezb_apsde_data_req_t req = {};
+    req.dst_address.addr_mode = EZB_ADDR_MODE_SHORT;
+    req.dst_address.u.short_addr = 0x0000;
+    req.src_endpoint = ZB_EP;
+    req.dst_endpoint = 1;
+    req.cluster_id = EZB_ZCL_CLUSTER_ID_POWER_CONFIG;
+    req.profile_id = EZB_AF_HA_PROFILE_ID;
+    req.radius = 30;
+    req.tx_options = EZB_APSDE_TX_OPT_ACK_TX;
+    req.asdu_length = sizeof(f);
+    req.asdu = f;
+    ezb_err_t e = ezb_apsde_data_request(&req);
+    ESP_LOGI(TAG, "battery report %u x 100 mV, %u half %% sent by the application: %s (0x%x)", volt, half_pct,
+             e == 0 ? "queued" : "FAILED", (unsigned)e);
+}
+
 void zb_report_battery(uint32_t total_mv, uint32_t pct, bool low)
 {
     if (!zb_joined()) return;
@@ -328,6 +354,7 @@ void zb_report_battery(uint32_t total_mv, uint32_t pct, bool low)
     esp_zigbee_lock_acquire(portMAX_DELAY);
     set_attr(EZB_ZCL_CLUSTER_ID_POWER_CONFIG, EZB_ZCL_ATTR_POWER_CONFIG_BATTERY_VOLTAGE_ID, &volt);
     set_attr(EZB_ZCL_CLUSTER_ID_POWER_CONFIG, EZB_ZCL_ATTR_POWER_CONFIG_BATTERY_PERCENTAGE_REMAINING_ID, &half);
+    battery_notify(volt, half);
     if (zone_changed) { set_attr(EZB_ZCL_CLUSTER_ID_IAS_ZONE, EZB_ZCL_ATTR_IAS_ZONE_ZONE_STATUS_ID, &st); ias_notify(st); }
     esp_zigbee_lock_release();
 }

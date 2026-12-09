@@ -23,7 +23,8 @@ There is no update over the air, no radio power tuning, no set-up page and no Wi
 | Door opens / closes | One short LED blink and a report. |
 
 **Zigbee:** the device is an IAS Zone contact switch (model `DWS-H2-dual`, manufacturer `DIY`) with a Power
-Configuration cluster. The battery values are attributes; the coordinator has to read them or configure reporting.
+Configuration cluster. The firmware sends the battery voltage and percentage to the coordinator itself (a Report
+Attributes frame) at every measurement; no reporting set-up by the coordinator is needed.
 
 **Matter:** endpoint 1 is a Contact Sensor (Boolean State: true = closed) with a Power Source cluster.
 This build uses the SDK's **test** vendor ID 0xFFF1, test product ID 0x8010, the SDK's test certificates and the SDK's
@@ -52,7 +53,8 @@ at run time in this firmware.
 ## Status
 
 The same sensor code runs on five boards in daily use as part of a larger development firmware. **This reduced
-version has been built but not yet run on a board.** Battery life has not been measured.
+version has been built but not yet run on a board.** The battery report sent by the firmware over Zigbee is new in
+this version and has not run on any board. Battery life has not been measured.
 
 ## Files
 
